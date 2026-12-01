@@ -1,0 +1,23 @@
+require("dotenv").config();
+const express=require("express");
+const mongoose=require("mongoose");
+const cors=require("cors");
+const path=require("path");
+const authRoutes=require("./routes/authRoutes");
+const enquiryRoutes=require("./routes/enquiryRoutes");
+const machineRoutes=require("./routes/machineRoutes");
+const app=express();
+const frontendOrigins=(process.env.FRONTEND_ORIGIN||"mongodb+srv://dhanusu13052004_db_user:yFIhF5FFbvwyVsqK@cluster0.u16k1el.mongodb.net/").split(",").map(origin=>origin.trim()).filter(Boolean);
+app.use(cors({origin:frontendOrigins}));
+app.use(express.json({limit:"1mb"}));
+app.use("/uploads",express.static(path.join(__dirname,"uploads")));
+app.get("/",(_req,res)=>res.send("7Hills API is running."));
+app.use("/api/auth",authRoutes);
+app.use("/api/enquiries",enquiryRoutes);
+app.use("/api/machines",machineRoutes);
+app.use((err,_req,res,_next)=>res.status(400).json({message:err.message||"Request failed."}));
+const PORT=process.env.PORT||5000;
+mongoose.connect(process.env.MONGO_URI).then(()=>{
+ console.log("MongoDB connected.");
+ app.listen(PORT,()=>console.log(`7Hills API running at http://localhost:${PORT}`));
+}).catch(err=>{console.error("MongoDB connection failed:",err.message);process.exit(1);});
