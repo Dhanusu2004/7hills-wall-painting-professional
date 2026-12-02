@@ -14,20 +14,29 @@ const storage=multer.diskStorage({
 });
 const upload=multer({storage,limits:{fileSize:5*1024*1024},fileFilter:(_req,file,cb)=>{
  const ok=["image/jpeg","image/png","image/webp"].includes(file.mimetype);
- cb(ok?null:new Error("Only JPG, PNG and WebP images are allowed."),ok);
+ const error=ok?null:Object.assign(new Error("Only JPG, PNG and WebP images are allowed."),{status:400});
+ cb(error,ok);
 }});
 
-router.get("/",async(_req,res)=>{try{res.json(await Machine.find().sort({createdAt:-1}));}catch{res.status(500).json({message:"Could not fetch machines."});}});
+router.get("/",async(_req,res)=>{try{res.json(await Machine.find().sort({createdAt:-1}));}catch(error){console.error("Failed to fetch machines:",error);res.status(500).json({message:"Could not fetch machines."});}});
 router.post("/",auth,upload.single("image"),async(req,res)=>{
  try{const item=await Machine.create({...req.body,image:req.file?`/uploads/${req.file.filename}`:""});res.status(201).json(item);}
- catch{res.status(400).json({message:"Could not create machine. Check the required fields."});}
+ catch(error){console.error("Failed to create machine:",error);res.status(400).json({message:"Could not create machine. Check the required fields."});}
 });
 router.put("/:id",auth,upload.single("image"),async(req,res)=>{
  try{const updates={...req.body};if(req.file)updates.image=`/uploads/${req.file.filename}`;const item=await Machine.findByIdAndUpdate(req.params.id,updates,{new:true,runValidators:true});if(!item)return res.status(404).json({message:"Machine not found."});res.json(item);}
- catch{res.status(400).json({message:"Could not update machine."});}
+ catch(error){console.error("Failed to update machine:",error);res.status(400).json({message:"Could not update machine."});}
 });
 router.delete("/:id",auth,async(req,res)=>{
- try{const item=await Machine.findByIdAndDelete(req.params.id);if(!item)return res.status(404).json({message:"Machine not found."});if(item.image){const file=path.join(__dirname,"..",item.image.replace(/^\/uploads\//,"uploads/"));fs.promises.unlink(file).catch(()=>{});}res.json({message:"Machine deleted."});}
- catch{res.status(500).json({message:"Could not delete machine."});}
+ try{
+  const item=await Machine.findByIdAndDelete(req.params.id);
+  if(!item)return res.status(404).json({message:"Machine not found."});
+  if(item.image?.startsWith("/uploads/")){
+   const filename=path.basename(item.image);
+   try{await fs.promises.unlink(path.join(uploadDir,filename));}
+   catch(error){if(error.code!=="ENOENT")console.error("Failed to remove machine image:",error);}
+  }
+  res.json({message:"Machine deleted."});
+ }catch(error){console.error("Failed to delete machine:",error);res.status(500).json({message:"Could not delete machine."});}
 });
 module.exports=router;
