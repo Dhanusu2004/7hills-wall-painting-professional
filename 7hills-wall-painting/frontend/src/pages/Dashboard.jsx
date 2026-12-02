@@ -4,6 +4,7 @@ import { api } from "../context/AuthContext.jsx";
 import AdminLayout from "../components/AdminLayout.jsx";
 
 export default function Dashboard() {
+  
   const [stats, setStats] = useState({ enquiries: 0, machines: 0, recent: [] });
   useEffect(() => { Promise.all([api.get("/api/enquiries"), api.get("/api/machines")]).then(([e,m]) => setStats({ enquiries:e.data.length, machines:m.data.length, recent:e.data.slice(0,5) })).catch(() => {}); }, []);
   return <AdminLayout title="Overview">
