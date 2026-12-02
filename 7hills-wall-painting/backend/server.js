@@ -25,7 +25,14 @@ const app = express();
 const frontendOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim())
-  .filter(Boolean);
+  .filter(Boolean)
+  .map((origin) => {
+    const url = new URL(origin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      throw new Error("FRONTEND_ORIGIN entries must use HTTP or HTTPS.");
+    }
+    return url.origin;
+  });
 
 app.use(cors({ origin: frontendOrigins }));
 app.use(express.json({ limit: "1mb" }));
