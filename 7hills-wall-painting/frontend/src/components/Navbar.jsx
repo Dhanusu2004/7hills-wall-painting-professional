@@ -6,7 +6,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return <header className="navbar">
-    <a className="logo" href="#home" onClick={close}>7<span>HILLS</span></a>
+    <a className="logo navbar-logo-link" href="#home" onClick={close} aria-label="7Hills home">
+      <img className="navbar-logo" src="/7hills-logo.jpg" alt="7Hills Digital Wall Painting Machine" />
+    </a>
     <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
       {open ? <X /> : <Menu />}
     </button>
