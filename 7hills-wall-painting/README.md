@@ -25,7 +25,7 @@ Copy `.env.example` to `.env` in `backend` (do not commit `.env`), then set:
 - `JWT_SECRET` (use a long random secret)
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD` (use a strong password), or `ADMIN_PASSWORD_HASH`
-- `FRONTEND_ORIGIN` (comma-separated allowed frontend origins)
+- `FRONTEND_ORIGIN` (optional comma-separated allowed frontend origins; production includes the deployed Render frontend by default)
 - `PORT` (optional locally; Render sets this automatically)
 
 Start:
@@ -68,7 +68,7 @@ The repository includes a `render.yaml` Blueprint. In Render, create a Blueprint
 
 The Blueprint sets `MONGO_DB_NAME=test` and `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com`.
 
-For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. In its Environment settings, set `FRONTEND_ORIGIN=https://digital-wall-painting-machine.onrender.com` (no path or trailing slash). Set `MONGO_DB_NAME=test` to explicitly preserve the existing database; it is optional if the URI already names the intended database. If neither the variable nor a URI database path is supplied, MongoDB uses its default `test` database. Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies.
+For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. The deployed frontend origin is allowed by default; set `FRONTEND_ORIGIN` only to add or override allowed frontend origins (comma-separated, no paths). Set `MONGO_DB_NAME=test` to explicitly preserve the existing database; it is optional if the URI already names the intended database. If neither the variable nor a URI database path is supplied, MongoDB uses its default `test` database. Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies.
 
 The Atlas URI previously shared had no database name, so it selected MongoDB's default `test` database. The Blueprint sets `MONGO_DB_NAME=test` to preserve that existing data location. On startup, the backend logs the selected database. The collections are `machines` and `enquiries`; refresh Atlas Data Explorer after submissions. If you want a separate `7hills` database instead, set both `MONGO_DB_NAME=7hills` and the URI database path to `/7hills` in Render; existing `test` data is not moved.
 

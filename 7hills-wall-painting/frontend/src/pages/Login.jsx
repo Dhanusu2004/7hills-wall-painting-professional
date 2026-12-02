@@ -29,7 +29,7 @@ export default function Login() {
       <Link className="logo" to="/">7<span>HILLS</span></Link>
       <p className="eyebrow">ADMIN PORTAL</p><h1>Welcome back</h1><p className="login-subtitle">Sign in to manage your business website.</p>
       <label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@7hills.com" required /></label>
-      <label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" required /></label>
+      <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" required /></label>
       {error && <p className="error-message">{error}</p>}
       <button className="primary-btn" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
       <Link className="back-link" to="/">← Back to website</Link>

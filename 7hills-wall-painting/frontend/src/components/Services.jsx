@@ -6,7 +6,7 @@ export default function Services() {
   useEffect(() => { api.get("/api/machines").then(r => setMachines(r.data)).catch(() => {}); }, []);
   const featuredImage = machines[0]?.image
     ? apiUrl(machines[0].image)
-    : "/wall-machine.jpg";
+    : "/wall-machine.png";
   return <>
     <section className="section machine" id="machine">
       <div className="machine-photo"><img src={featuredImage} alt={machines[0]?.name || "Wall painting machine"} onError={(e) => { e.currentTarget.style.display = "none"; }} /><div className="image-placeholder">7Hills wall painting machine</div></div>

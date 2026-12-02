@@ -14,16 +14,17 @@ const databaseName = process.env.MONGO_DB_NAME?.trim();
 if (!process.env.ADMIN_PASSWORD?.trim() && !process.env.ADMIN_PASSWORD_HASH?.trim()) {
   requiredEnv.push("ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH)");
 }
-if (process.env.NODE_ENV === "production" && !process.env.FRONTEND_ORIGIN?.trim()) {
-  requiredEnv.push("FRONTEND_ORIGIN");
-}
 if (requiredEnv.length) {
   console.error(`Missing required environment variables: ${requiredEnv.join(", ")}`);
   process.exit(1);
 }
 
 const app = express();
-const frontendOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:5173")
+const defaultFrontendOrigins =
+  process.env.NODE_ENV === "production"
+    ? ["https://digital-wall-painting-machine.onrender.com"]
+    : ["http://localhost:5173"];
+const configuredFrontendOrigins = (process.env.FRONTEND_ORIGIN || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean)
@@ -34,6 +35,7 @@ const frontendOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:5173")
     }
     return url.origin;
   });
+const frontendOrigins = [...new Set([...defaultFrontendOrigins, ...configuredFrontendOrigins])];
 
 app.use(cors({ origin: frontendOrigins }));
 app.use(express.json({ limit: "1mb" }));
