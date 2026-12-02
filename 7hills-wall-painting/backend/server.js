@@ -53,6 +53,7 @@ mongoose
     app.listen(PORT, () => console.log(`7Hills API listening on port ${PORT}.`));
   })
   .catch((err) => {
-    console.error("MongoDB connection failed:", err.message);
+    console.error("MongoDB connection failed:", err.message);  
+    
     process.exit(1);
   });
