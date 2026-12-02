@@ -11,9 +11,6 @@ const requiredEnv = ["MONGO_URI", "JWT_SECRET", "ADMIN_EMAIL"].filter(
   (key) => !process.env[key]?.trim()
 );
 const databaseName = process.env.MONGO_DB_NAME?.trim();
-if (process.env.NODE_ENV === "production" && !databaseName) {
-  requiredEnv.push("MONGO_DB_NAME");
-}
 if (!process.env.ADMIN_PASSWORD?.trim() && !process.env.ADMIN_PASSWORD_HASH?.trim()) {
   requiredEnv.push("ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH)");
 }
