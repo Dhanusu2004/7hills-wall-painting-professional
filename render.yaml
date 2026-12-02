@@ -10,6 +10,8 @@ services:
         value: production
       - key: MONGO_URI
         sync: false
+      - key: MONGO_DB_NAME
+        value: test
       - key: JWT_SECRET
         sync: false
       - key: ADMIN_EMAIL

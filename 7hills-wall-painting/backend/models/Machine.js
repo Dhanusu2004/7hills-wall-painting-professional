@@ -5,4 +5,4 @@ const machineSchema=new mongoose.Schema({
  price:{type:String,trim:true},
  image:{type:String,default:""}
 },{timestamps:true});
-module.exports=mongoose.model("Machine",machineSchema);
+module.exports=mongoose.model("Machine",machineSchema,"machines");

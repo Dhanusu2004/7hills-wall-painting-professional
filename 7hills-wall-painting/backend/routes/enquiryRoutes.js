@@ -13,6 +13,7 @@ router.post("/",async(req,res)=>{
    email:typeof email==="string"?email:undefined,
    message:typeof message==="string"?message:undefined
   });
+  console.info(`Enquiry saved with id ${enquiry._id}.`);
   res.status(201).json({message:"Enquiry saved.",enquiry});
  }catch(error){
   console.error("Failed to save enquiry:",error);
@@ -27,6 +28,7 @@ router.delete("/:id",auth,async(req,res)=>{
  try{
   const item=await Enquiry.findByIdAndDelete(req.params.id);
   if(!item)return res.status(404).json({message:"Enquiry not found."});
+  console.info(`Enquiry deleted with id ${item._id}.`);
   res.json({message:"Enquiry deleted."});
  }catch(error){console.error("Failed to delete enquiry:",error);res.status(500).json({message:"Could not delete enquiry."});}
 });

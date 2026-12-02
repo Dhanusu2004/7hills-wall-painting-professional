@@ -7,4 +7,4 @@ const enquirySchema = new mongoose.Schema({
   message: { type: String, trim: true }
 }, { timestamps: true });
 
-module.exports = mongoose.model("Enquiry", enquirySchema);
+module.exports = mongoose.model("Enquiry", enquirySchema, "enquiries");

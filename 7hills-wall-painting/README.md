@@ -19,8 +19,9 @@
 cd backend
 npm install
 ```
-Create a local `.env` file in `backend` (do not commit it) and set:
+Copy `.env.example` to `.env` in `backend` (do not commit `.env`), then set:
 - `MONGO_URI`
+- `MONGO_DB_NAME` (required in Render; optional locally when the URI includes its database name)
 - `JWT_SECRET` (use a long random secret)
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD` (use a strong password), or `ADMIN_PASSWORD_HASH`
@@ -65,9 +66,11 @@ The repository includes a `render.yaml` Blueprint. In Render, create a Blueprint
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD` (or `ADMIN_PASSWORD_HASH`)
 
-The Blueprint sets `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com`.
+The Blueprint sets `MONGO_DB_NAME=test` and `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com`.
 
-For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies. Set the backend's `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com` (no path or trailing slash).
+For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. In its Environment settings, set `MONGO_DB_NAME=test` and `FRONTEND_ORIGIN=https://digital-wall-painting-machine.onrender.com` (no path or trailing slash). Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies.
+
+The Atlas URI previously shared had no database name, so it selected MongoDB's default `test` database. The Blueprint sets `MONGO_DB_NAME=test` to preserve that existing data location. On startup, the backend logs the selected database. The collections are `machines` and `enquiries`; refresh Atlas Data Explorer after submissions. If you want a separate `7hills` database instead, set both `MONGO_DB_NAME=7hills` and the URI database path to `/7hills` in Render; existing `test` data is not moved.
 
 Deploy the frontend as a separate Render Static Site with Root Directory `7hills-wall-painting/frontend`, Build Command `npm install && npm run build`, and Publish Directory `dist`. Set its `VITE_API_URL` build environment variable to `https://digital-wall-painting.onrender.com`, then redeploy the frontend. The frontend build fails if `VITE_API_URL` is missing in production.
 

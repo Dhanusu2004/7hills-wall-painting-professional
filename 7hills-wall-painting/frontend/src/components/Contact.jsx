@@ -18,8 +18,8 @@ export default function Contact() {
       await api.post("/api/enquiries", form);
       setStatus("Thank you! Your enquiry has been submitted.");
       setForm(initialForm);
-    } catch {
-      setStatus("Could not submit your enquiry. Please try again later.");
+    } catch (error) {
+      setStatus(error.response?.data?.message || "Could not submit your enquiry. Please check the connection and try again.");
     }
   }
 

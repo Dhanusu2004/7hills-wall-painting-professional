@@ -20,17 +20,18 @@ const upload=multer({storage,limits:{fileSize:5*1024*1024},fileFilter:(_req,file
 
 router.get("/",async(_req,res)=>{try{res.json(await Machine.find().sort({createdAt:-1}));}catch(error){console.error("Failed to fetch machines:",error);res.status(500).json({message:"Could not fetch machines."});}});
 router.post("/",auth,upload.single("image"),async(req,res)=>{
- try{const item=await Machine.create({...req.body,image:req.file?`/uploads/${req.file.filename}`:""});res.status(201).json(item);}
+ try{const item=await Machine.create({...req.body,image:req.file?`/uploads/${req.file.filename}`:""});console.info(`Machine saved with id ${item._id}.`);res.status(201).json(item);}
  catch(error){console.error("Failed to create machine:",error);res.status(400).json({message:"Could not create machine. Check the required fields."});}
 });
 router.put("/:id",auth,upload.single("image"),async(req,res)=>{
- try{const updates={...req.body};if(req.file)updates.image=`/uploads/${req.file.filename}`;const item=await Machine.findByIdAndUpdate(req.params.id,updates,{new:true,runValidators:true});if(!item)return res.status(404).json({message:"Machine not found."});res.json(item);}
+ try{const updates={...req.body};if(req.file)updates.image=`/uploads/${req.file.filename}`;const item=await Machine.findByIdAndUpdate(req.params.id,updates,{new:true,runValidators:true});if(!item)return res.status(404).json({message:"Machine not found."});console.info(`Machine updated with id ${item._id}.`);res.json(item);}
  catch(error){console.error("Failed to update machine:",error);res.status(400).json({message:"Could not update machine."});}
 });
 router.delete("/:id",auth,async(req,res)=>{
  try{
   const item=await Machine.findByIdAndDelete(req.params.id);
   if(!item)return res.status(404).json({message:"Machine not found."});
+  console.info(`Machine deleted with id ${item._id}.`);
   if(item.image?.startsWith("/uploads/")){
    const filename=path.basename(item.image);
    try{await fs.promises.unlink(path.join(uploadDir,filename));}
