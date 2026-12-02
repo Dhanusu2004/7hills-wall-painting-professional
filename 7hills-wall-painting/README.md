@@ -19,7 +19,7 @@
 cd backend
 npm install
 ```
-Copy `.env.example` to `.env`, then set:
+Create a local `.env` file in `backend` (do not commit it) and set:
 - `MONGO_URI`
 - `JWT_SECRET` (use a long random secret)
 - `ADMIN_EMAIL`
@@ -39,7 +39,7 @@ Open a second terminal:
 cd frontend
 npm install
 ```
-Optionally copy `.env.example` to `.env` and set:
+Create `frontend/.env` and set:
 - `VITE_API_URL=http://localhost:5000`
 - `VITE_WHATSAPP_NUMBER=91XXXXXXXXXX` (country code + number, digits only)
 
@@ -64,9 +64,12 @@ The repository includes a `render.yaml` Blueprint. In Render, create a Blueprint
 - `JWT_SECRET`
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD` (or `ADMIN_PASSWORD_HASH`)
-- `FRONTEND_ORIGIN` (the deployed frontend's origin, for example `https://your-site.example`)
 
-For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies. Add `VITE_API_URL=https://<your-render-service>.onrender.com` to the frontend's build environment and redeploy the frontend so it calls this backend.
+The Blueprint sets `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com`.
+
+For an existing Render Web Service, set its Root Directory to `7hills-wall-painting/backend`, Build Command to `npm install`, and Start Command to `npm start`. Do not use `npm run dev` as the build command; it starts the development watcher without installing dependencies. Set the backend's `FRONTEND_ORIGIN` to `https://digital-wall-painting-machine.onrender.com` (no path or trailing slash).
+
+Deploy the frontend as a separate Render Static Site with Root Directory `7hills-wall-painting/frontend`, Build Command `npm install && npm run build`, and Publish Directory `dist`. Set its `VITE_API_URL` build environment variable to `https://digital-wall-painting.onrender.com`, then redeploy the frontend. The frontend build fails if `VITE_API_URL` is missing in production.
 
 Render's local filesystem is ephemeral, so uploaded machine images can be lost when the service restarts or redeploys. Use a Render persistent disk mounted at `backend/uploads` or external object storage if those uploads must persist.
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import { api } from "../api.js";
 
 const initialForm = { name: "", phone: "", email: "", message: "" };
 
@@ -15,7 +15,7 @@ export default function Contact() {
     event.preventDefault();
     setStatus("Sending...");
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/enquiries`, form);
+      await api.post("/api/enquiries", form);
       setStatus("Thank you! Your enquiry has been submitted.");
       setForm(initialForm);
     } catch {

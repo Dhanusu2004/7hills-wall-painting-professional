@@ -57,7 +57,15 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected.");
-    app.listen(PORT, () => console.log(`7Hills API listening on port ${PORT}.`));
+    const server = app.listen(PORT, () => console.log(`7Hills API listening on port ${PORT}.`));
+    server.on("error", (err) => {
+      if (err.code === "EADDRINUSE") {
+        console.error(`Port ${PORT} is already in use. Stop the other process or set PORT to a free port.`);
+      } else {
+        console.error("HTTP server failed to start:", err.message);
+      }
+      process.exit(1);
+    });
   })
   .catch((err) => {
     console.error("MongoDB connection failed:", err.message);  

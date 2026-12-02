@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { api } from "../context/AuthContext.jsx";
+import { api, apiUrl } from "../api.js";
 
 export default function Services() {
   const [machines, setMachines] = useState([]);
   useEffect(() => { api.get("/api/machines").then(r => setMachines(r.data)).catch(() => {}); }, []);
-  const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
   const featuredImage = machines[0]?.image
-    ? `${apiBaseUrl}${machines[0].image}`
+    ? apiUrl(machines[0].image)
     : "/wall-machine.jpg";
   return <>
     <section className="section machine" id="machine">
@@ -23,7 +22,7 @@ export default function Services() {
     <section className="section gallery-section" id="gallery">
       <div className="center"><p className="eyebrow">OUR WORK & MACHINES</p><h2>Image Gallery</h2><p>Take a closer look at 7Hills machine solutions.</p></div>
       <div className="gallery-grid">
-        {machines.filter(m => m.image).map(m => <figure key={m._id}><img src={`${apiBaseUrl}${m.image}`} alt={m.name} /><figcaption>{m.name}</figcaption></figure>)}
+        {machines.filter(m => m.image).map(m => <figure key={m._id}><img src={apiUrl(m.image)} alt={m.name} /><figcaption>{m.name}</figcaption></figure>)}
         {!machines.some(m => m.image) && <div className="gallery-empty">Machine photos added by the admin will appear here.</div>}
       </div>
     </section>
