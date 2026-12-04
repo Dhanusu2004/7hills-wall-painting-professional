@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
-import { api, apiUrl } from "../api.js";
+import { api } from "../api.js";
+import { fallbackMachineImage, machineImageUrl } from "../machineImages.js";
 
 export default function Services() {
   const [machines, setMachines] = useState([]);
   useEffect(() => { api.get("/api/machines").then(r => setMachines(r.data)).catch(() => {}); }, []);
-  const featuredImage = machines[0]?.image
-    ? apiUrl(machines[0].image)
-    : "/wall-machine.png";
+  const featuredImage = machines[0] ? machineImageUrl(machines[0], 0) : "/wall-machine.png";
   return <>
     <section className="section machine" id="machine">
-      <div className="machine-photo"><img src={featuredImage} alt={machines[0]?.name || "Wall painting machine"} onError={(e) => { e.currentTarget.style.display = "none"; }} /><div className="image-placeholder">7Hills wall painting machine</div></div>
+      <div className="machine-photo"><img src={featuredImage} alt={machines[0]?.name || "Wall painting machine"} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackMachineImage(0); }} /><div className="image-placeholder">7Hills wall painting machine</div></div>
       <div>
         <p className="eyebrow">OUR MACHINE</p>
         <h2>{machines[0]?.name || "7Hills Wall Painting Machine"}</h2>
@@ -22,8 +21,8 @@ export default function Services() {
     <section className="section gallery-section" id="gallery">
       <div className="center"><p className="eyebrow">OUR WORK & MACHINES</p><h2>Image Gallery</h2><p>Take a closer look at 7Hills machine solutions.</p></div>
       <div className="gallery-grid">
-        {machines.filter(m => m.image).map(m => <figure key={m._id}><img src={apiUrl(m.image)} alt={m.name} /><figcaption>{m.name}</figcaption></figure>)}
-        {!machines.some(m => m.image) && <div className="gallery-empty">Machine photos added by the admin will appear here.</div>}
+        {machines.map((m, index) => <figure key={m._id}><img src={machineImageUrl(m, index)} alt={m.name} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackMachineImage(index); }} /><figcaption>{m.name}</figcaption></figure>)}
+        {!machines.length && <div className="gallery-empty">Machine photos added by the admin will appear here.</div>}
       </div>
     </section>
     <section className="section services" id="services">

@@ -5,6 +5,10 @@ services:
     rootDir: 7hills-wall-painting/backend
     buildCommand: npm install
     startCommand: npm start
+    disk:
+      name: 7hills-uploads
+      mountPath: /opt/render/project/src/7hills-wall-painting/backend/uploads
+      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production

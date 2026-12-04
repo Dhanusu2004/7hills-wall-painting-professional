@@ -39,7 +39,13 @@ const frontendOrigins = [...new Set([...defaultFrontendOrigins, ...configuredFro
 
 app.use(cors({ origin: frontendOrigins }));
 app.use(express.json({ limit: "1mb" }));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads"), {
+  fallthrough: true,
+  maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
+  setHeaders(res) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+  }
+}));
 app.get("/", (_req, res) => res.send("7Hills API is running."));
 app.use("/api/auth", authRoutes);
 app.use("/api/enquiries", enquiryRoutes);

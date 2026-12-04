@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { api, apiUrl } from "../api.js";
+import { api } from "../api.js";
 import AdminLayout from "../components/AdminLayout.jsx";
+import { fallbackMachineImage, machineImageUrl } from "../machineImages.js";
 
 const empty = { name:"", description:"", price:"" };
 export default function Machines() {
@@ -29,7 +30,7 @@ export default function Machines() {
       </form>{message&&<p className="inline-message">{message}</p>}
     </section>
     <section className="admin-panel"><div className="panel-heading"><h2>Machine catalogue ({items.length})</h2></div>
-      <div className="machine-admin-grid">{items.map(item=><article className="machine-admin-card" key={item._id}><div className="machine-admin-image">{item.image?<img src={apiUrl(item.image)} alt={item.name}/>:<span>No image</span>}</div><div className="machine-admin-copy"><h3>{item.name}</h3><p>{item.description}</p><strong>{item.price}</strong><div className="card-actions"><button onClick={()=>edit(item)}>Edit</button><button className="danger-button" onClick={()=>remove(item._id)}>Delete</button></div></div></article>)}{!items.length&&<p>No machines added yet.</p>}</div>
+      <div className="machine-admin-grid">{items.map((item,index)=><article className="machine-admin-card" key={item._id}><div className="machine-admin-image"><img src={machineImageUrl(item,index)} alt={item.name} onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=fallbackMachineImage(index);}}/></div><div className="machine-admin-copy"><h3>{item.name}</h3><p>{item.description}</p><strong>{item.price}</strong><div className="card-actions"><button onClick={()=>edit(item)}>Edit</button><button className="danger-button" onClick={()=>remove(item._id)}>Delete</button></div></div></article>)}{!items.length&&<p>No machines added yet.</p>}</div>
     </section>
   </AdminLayout>;
 }

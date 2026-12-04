@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="hero-trust"><span>✓ Product guidance</span><span>✓ Customer support</span></div>
     </div>
     <div className="hero-image">
-      <img src="/wall-machine.png" alt="7Hills wall painting machine" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+      <img src="/wall-machine.png" alt="7Hills wall painting machine" />
       <div className="image-placeholder">Add your machine photo<br /><strong>public/wall-machine.png</strong></div>
       <div className="image-tag">7HILLS · WALL PAINTING SOLUTIONS</div>
     </div>
